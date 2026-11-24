@@ -160,7 +160,7 @@ Por UF e versão:
 
 As seções 3 a 7 descrevem o esquema v1.x (flags de componente). Desde a v2.0.0 a visualização segue a planilha
 `Planaveg_2026_total_VS2224_mapeamento_atributos_visualizacao.xlsx` e as respostas de 23/10/2026
-(`Instrucoes_Visualizacao.docx`), sobre o cômputo v1.2.0 (sem os embargos PANGIA; FUNBIO na classe 4).
+(`Instrucoes_Visualizacao.docx`), sobre o cômputo v1.2.0 (sem os embargos PANGIA; FUNBIO na classe 4). Desde a v2.1.0, sobre o cômputo v1.3.0 (ASL na classe 4).
 
 ### 8.1 Decisões
 
@@ -172,7 +172,7 @@ As seções 3 a 7 descrevem o esquema v1.x (flags de componente). Desde a v2.0.0
 4. **Eliminados:** `computo`, `categoria`, `CAR_Habilitado/Analisado/Nao_Analisado`, `CAR_regularizacao`,
    `APP/RL/AUR_<categoria>`, `Licenciamento_Ambiental`, `Reparacao_Danos`, `Area_Embargada`, `Outras_Areas`, `MonitoRAD`,
    `Embargo_PANGIA`, `GEF_Terrestre`, `Restauracao_Ecologica`, `ORR`, `UC_federal`, `UC_estadual`, `UC_municipal`.
-5. **Hierarquia:** nomes novos; no tier 4, um nome por origem do projeto (ICMBio GEF Terrestre, ICMBio Restauração
+5. **Hierarquia:** nomes novos; no tier 4, um nome por origem do projeto (ASL, ICMBio GEF Terrestre, ICMBio Restauração
    Ecológica, FUNBIO), a partir dos polígonos líquidos da classe 4 (`P2_OUTROS_PROJETOS_<versão>`, campo `fonte`).
 6. **Tier 1:** `Nome_Abreviado`, `Nome_Detalhado` e `PROJ_Categoria` pela categoria do projeto Recooperar (licenciamento,
    reparação, embargo, outras), a partir dos polígonos líquidos da classe 1 (`P2_RECOOPERAR`). Tier 2 (MonitoRAD): os mesmos
@@ -189,7 +189,7 @@ As seções 3 a 7 descrevem o esquema v1.x (flags de componente). Desde a v2.0.0
 ### 8.2 Algoritmo (mudanças no script 2)
 
 - As fontes do identity passaram a ser campos internos (prefixo `_`): `_CAR` (CAR dissolvido das três categorias e CAR em
-  regularização), `_PROJ` (Recooperar, MonitoRAD, ICMBio, FUNBIO e ORR), `_rec_cat` (categoria do Recooperar), `_t4_fonte`
+  regularização), `_PROJ` (Recooperar, MonitoRAD, ASL, ICMBio, FUNBIO e ORR), `_rec_cat` (categoria do Recooperar), `_t4_fonte`
   (origem do tier 4), `_MANG`, `_UC_outras` e `_TI`; servem à `Sobreposicao` e às colunas de saída e não são gravados.
   Saíram as fontes APP/RL/AUR por categoria, as mais pesadas: o Brasil roda em cerca de 4 h (antes, 10 h ou mais).
 - Rótulos individuais (`rotular`): para as peças do tier 7 (e do 6), índice espacial com as partes de cada UC (TI); peças
@@ -203,21 +203,22 @@ Matriz M1 a M8 (ver README), conservação de área por tier e categoria do CAR,
 Rodada nacional: zero violações em todas as regras, conservação máxima de 0,001 ha, slivers de 13,7 ha (vs22q) e
 14,0 ha (vs2224q), Albers x geodésica entre -0,015% e +0,004%.
 
-### 8.4 Totais por classe (ha, cômputo v1.2.0)
+### 8.4 Totais por classe (ha, cômputo v1.3.0; visualização v2.1.0)
 
 | Tier | Classe | vs22q | vs2224q |
 |---:|---|---:|---:|
 | 1 | Projetos do Programa Recooperar | 107.092,9 | 107.092,9 |
 | 2 | Projetos do Programa MonitoRAD | 286.250,0 | 286.250,0 |
 | 3 | Projetos de Regularização Ambiental em Imóvel Rural - CAR | 33.519,3 | 33.519,3 |
+| 4 | Outros Projetos ASL | 42.993,5 | 42.993,5 |
 | 4 | Outros Projetos ICMBio_GEF Terrestre | 4.588,5 | 4.588,5 |
-| 4 | Outros Projetos ICMBio_Restauração Ecológica | 32.707,1 | 32.707,1 |
+| 4 | Outros Projetos ICMBio_Restauração Ecológica | 14.969,4 | 14.969,4 |
 | 4 | Outros Projetos FUNBIO | 10.135,8 | 10.135,8 |
-| 5 | Projetos do Observatório da Restauração | 163.651,9 | 163.651,9 |
+| 5 | Projetos do Observatório da Restauração | 138.582,8 | 138.582,8 |
 | 6 | Vegetação Secundária em Territórios Indígenas | 953.415,1 | 991.600,7 |
-| 7 | Vegetação Secundária em Unidades de Conservação | 1.361.981,0 | 1.365.439,0 |
+| 7 | Vegetação Secundária em Unidades de Conservação | 1.361.962,7 | 1.365.421,3 |
 | 8 | Vegetação Secundária em Área de Manguezais | 16.436,2 | 16.563,7 |
-| 9 | APP - Habilitados / Analisados / Não Analisados | 340.416,0 / 141.882,6 / 743.520,8 | 352.582,4 / 143.509,6 / 750.450,6 |
+| 9 | APP - Habilitados / Analisados / Não Analisados | 340.415,5 / 141.882,6 / 743.520,8 | 352.582,0 / 143.509,6 / 750.450,6 |
 | 10 | AUR - Habilitados / Analisados / Não Analisados | 16.372,5 / 5.706,8 / 35.316,4 | 17.535,4 / 6.171,8 / 36.504,3 |
-| 11 | RL - Habilitados / Analisados / Não Analisados | 1.173.043,1 / 644.235,5 / 2.539.767,5 | 1.213.160,0 / 663.388,7 / 2.639.424,8 |
-| | **Total** | **8.610.039,0** | **8.834.276,3** |
+| 11 | RL - Habilitados / Analisados / Não Analisados | 1.173.041,6 / 644.235,5 / 2.539.767,5 | 1.213.158,7 / 663.388,7 / 2.639.424,8 |
+| | **Total** | **8.610.205,4** | **8.834.443,7** |

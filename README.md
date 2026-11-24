@@ -18,15 +18,15 @@ O modelo de atributos é o exemplo do Espírito Santo gerado sobre o cômputo 20
 adaptado às camadas novas ou alteradas de 2026. A metodologia completa está em
 [metodologia.md](metodologia.md).
 
-## Produto (v2.0.0, outubro/2026)
+## Produto (v2.1.0, novembro/2026)
 
 `GEOPACKAGE/Computo_Planaveg_2026/Visualizacao/Planaveg_2026_Categorias_Visualizacao.gpkg`, sobre o cômputo
-v1.2.0 (sem os embargos PANGIA, com a FUNBIO na classe 4):
+v1.3.0 (sem os embargos PANGIA; na classe 4, ASL > ICMBio > FUNBIO):
 
 | Camada | Versão da vegetação secundária | Feições | Área total |
 |---|---|---:|---:|
-| `Planaveg_2026_Visualizacao_vs22q` | VS 2022 qualificada | 50.361 | 8.610.039 ha |
-| `Planaveg_2026_Visualizacao_vs2224q` | VS 2022-2024 qualificada | 50.515 | 8.834.276 ha |
+| `Planaveg_2026_Visualizacao_vs22q` | VS 2022 qualificada | 50.385 | 8.610.205 ha |
+| `Planaveg_2026_Visualizacao_vs2224q` | VS 2022-2024 qualificada | 50.539 | 8.834.444 ha |
 
 Cada feição é um fragmento do cômputo com uma combinação única de classe, localização e atributos.
 Sistema de referência: Albers IBGE / SIRGAS 2000, geometria 2D. O esquema segue a planilha
@@ -37,7 +37,7 @@ Sistema de referência: Albers IBGE / SIRGAS 2000, geometria 2D. O esquema segue
 
 | Campo | Conteúdo | Preenchido em |
 |---|---|---|
-| `hierarquia_planaveg` | nome da classe (ex.: "Projetos do Programa Recooperar"); na classe 4, um nome por origem: "Outros Projetos ICMBio_GEF Terrestre", "Outros Projetos ICMBio_Restauração Ecológica", "Outros Projetos FUNBIO" | todas |
+| `hierarquia_planaveg` | nome da classe (ex.: "Projetos do Programa Recooperar"); na classe 4, um nome por origem: "Outros Projetos ASL", "Outros Projetos ICMBio_GEF Terrestre", "Outros Projetos ICMBio_Restauração Ecológica", "Outros Projetos FUNBIO" | todas |
 | `tier` | ordem da classe na hierarquia (1 a 11) | todas |
 | `Nome_Abreviado`, `Nome_Detalhado` | nome curto e texto de tool tip da classe; na classe 1, pela categoria do projeto Recooperar | todas |
 | `Area_ha` | área do fragmento (Albers, ha) | todas |
@@ -138,6 +138,7 @@ visualizacao_categoria-fundiaria/
 ├── 2_fragmentar_e_atribuir.py            # processamento por UF e versão da VS
 ├── 3_validar.py                          # validação por UF (área, geometria, coerência)
 ├── 4_consolidar_brasil.py                # junta as UFs (área nacional por classe no log 4_area_por_classe_*.csv)
+├── 5_corrigir_fora_bioma_uf.py           # Bioma/UF 'FORA' -> bioma e UF IBGE mais próximos (no Brasil consolidado)
 ├── dados/TI_nomes_corrigidos_FUNAI20260507.csv   # nomes de TI corrigidos (terrai_cod -> terrai_nom)
 ├── metodologia.md
 ├── CHANGELOG.md
@@ -156,7 +157,15 @@ python 2_fragmentar_e_atribuir.py --uf MT PA --bloco-km 200
 python 2_fragmentar_e_atribuir.py --uf AC AL AM AP BA CE DF ES FORA GO MA MG MS PB PE PI PR RJ RN RO RR RS SC SE SP TO
 python 3_validar.py --todas
 python 4_consolidar_brasil.py          # recusa se o Brasil já existir: renomeie o arquivo anterior antes
+
+# peças além do limite IBGE (costa, estuários, ilhas, faixa de fronteira): bioma e UF do polígono IBGE mais próximo
+python 5_corrigir_fora_bioma_uf.py <Brasil.gpkg> IBGE_Limite_Biomas.gpkg IBGE_Limite_Estados.gpkg _logs\5_fora.csv            # simula
+python 5_corrigir_fora_bioma_uf.py <Brasil.gpkg> IBGE_Limite_Biomas.gpkg IBGE_Limite_Estados.gpkg _logs\5_fora.csv --aplicar
 ```
+
+O passo 5 só troca os campos `Bioma` e `UF` das peças com `FORA` (geometria e área não mudam) e grava um CSV com
+fid, valores antigos e novos e a distância, para desfazer se preciso. Não rode com o arquivo aberto no QGIS nem dentro
+de pasta sincronizada pelo Dropbox (o commit falha com "database is locked"): corrija a cópia local e copie depois.
 
 Opções do script 2:
 

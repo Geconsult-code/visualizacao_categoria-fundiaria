@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.1.0] - 2026-11-05
+Sobre o cômputo v1.3.0 (projetos de restauração do ASL na classe 4, precedência ASL > ICMBio > FUNBIO).
+### Adicionado
+- Tier 4 com a origem "Outros Projetos ASL" (`FONTES_T4`, fonte `ASL_2026`); `Insumos/IN_ASL_2026.gpkg` entra nas fontes do token `PROJ`.
+### Alterado
+- Refeitas só as UFs com ASL na classe 4 (AC, AM, PA, RO), nas duas versões; validação dessas UFs sem violações; Brasil
+  consolidado de novo e passo 5 (FORA) reaplicado. Classe 4: ASL 42.993,5 ha, ICMBio Restauração Ecológica 14.969,4 ha (antes
+  32.707,1); OR 138.582,8 ha (-25.069,1); UC -18,3 / -17,6 ha; APP e RL menos de 2 ha. Total 8.610.205,4 ha (vs22q) e
+  8.834.443,7 ha (vs2224q); 50.385 e 50.539 feições.
+- Removida 1 peça duplicada (14,6 ha, classe 3, AC) em cada versão: as classes 1 a 3 do Total já vinham com o FORA corrigido
+  (cômputo v1.2.1) e a peça entrou pela UF refeita e de novo pela UF `FORA` antiga, que não foi refeita (log
+  `_logs/5b_duplicadas_fora_classes_1_3.csv`). Numa rodada nacional nova, refazer também a UF `FORA`.
+
+## [2.0.1] - 2026-11-04
+### Alterado
+- `5_corrigir_fora_bioma_uf.py` (novo): as peças com `Bioma`/`UF` = `FORA` (além do limite IBGE: costa, estuários,
+  ilhas e faixa de fronteira; 96 peças / 82,7 ha na vs22q e 90 / 73,2 ha na vs2224q) recebem o bioma e a UF do polígono
+  IBGE mais próximo (distância em Albers). Só esses dois campos mudam; área total igual. Aplicado em
+  `Planaveg_2026_Categorias_Visualizacao.gpkg` (log `_logs/5_fora_bioma_uf.csv`).
+
 ## [2.0.0] - 2026-10-24
 Novo esquema de atributos (planilha "Planaveg_2026_total_VS2224_mapeamento_atributos_visualizacao" e respostas de
 23/10/2026), sobre o cômputo v1.2.0 (sem os embargos PANGIA, com a FUNBIO na classe 4).

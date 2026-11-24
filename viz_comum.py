@@ -3,6 +3,9 @@ viz_comum.py - Atributos de visualização do cômputo Planaveg 2026
 Configuração (caminhos, fontes, textos, esquema de saída) e funções geométricas
 compartilhadas pelos scripts 1 a 4.
 
+v2.1.0 (04/11/2026) - cômputo v1.3.0: ASL na classe 4 (ASL > ICMBio > FUNBIO), nome "Outros Projetos ASL";
+IN_ASL_2026 entra nas fontes do token PROJ. Só as UFs com ASL foram refeitas.
+
 v2.0.0 (23/10/2026) - esquema da planilha "Planaveg_2026_total_VS2224_mapeamento_atributos_visualizacao"
 e respostas de 23/10/2026 (Instrucoes_Visualizacao.docx):
 - Entrada: Reporte_Final/Planaveg_2026_Total.gpkg (vs22q e vs2224q; sem PANGIA, com FUNBIO na classe 4).
@@ -94,7 +97,8 @@ _APA = "Área de Proteção Ambiental"
 _RPPN = "Reserva Particular do Patrimônio Natural"
 _UC_WHERE = "limite = 'uc'"            # sem zona de amortecimento, como no cômputo
 _TI_WHERE = "fase_ti IN ('Regularizada', 'Homologada', 'Declarada', 'Delimitada')"
-FONTES_T4 = {"ICMBio_GEF_Terrestre_2026": "Outros Projetos ICMBio_GEF Terrestre",
+FONTES_T4 = {"ASL_2026": "Outros Projetos ASL",   # v2.1.0 (cômputo v1.3.0): ASL > ICMBio > FUNBIO na classe 4
+             "ICMBio_GEF_Terrestre_2026": "Outros Projetos ICMBio_GEF Terrestre",
              "ICMBio_Restauracao_2026": "Outros Projetos ICMBio_Restauração Ecológica",
              "FUNBIO_2026": "Outros Projetos FUNBIO"}
 CATEGORIAS_RECOOPERAR = ("licenciamento", "reparacao", "embargo", "outras")
@@ -110,6 +114,7 @@ FONTES = [
     _fonte("_PROJ", "PROJ", _RECOOP, "P2_RECOOPERAR_poligonos", "elegivel_computo = 1"),
     _fonte("_PROJ", "PROJ", C26 / "Tier2_MonitoRAD" / "P2_MonitoRAD_2026.gpkg", "P2_MONITORAD_poligonos",
            "elegivel_computo = 1"),
+    _fonte("_PROJ", "PROJ", C26 / "Insumos" / "IN_ASL_2026.gpkg", "IN_ASL"),
     _fonte("_PROJ", "PROJ", C26 / "Insumos" / "IN_ICMBio_2026.gpkg", "IN_ICMBIO"),
     _fonte("_PROJ", "PROJ", C26 / "Insumos" / "IN_FUNBIO_2026.gpkg", "IN_FUNBIO"),
     _fonte("_PROJ", "PROJ", C26 / "Tier5_OR" / "P2_OR_2026.gpkg", "P2_OR_poligonos", "elegivel_computo = 1"),
